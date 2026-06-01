@@ -1,0 +1,17 @@
+{
+  "name": "openu-mp4download",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "ui": "node src/server.js",
+    "download": "node src/download-openu-video.js",
+    "download-transcribe": "node src/download-openu-video.js --transcribe",
+    "test-download": "node src/download-openu-video.js --test-segments=5 --output-file=openu-video-sample.mp4",
+    "transcribe": "node src/download-openu-video.js --skip-download --transcribe"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "playwright": "^1.49.1"
+  }
+}

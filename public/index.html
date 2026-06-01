@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OpenU Video Downloader</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1>OpenU Video Downloader</h1>
+          <p>Download Opal recordings and create Whisper transcripts from one local screen.</p>
+        </div>
+        <div class="status" id="jobStatus">Idle</div>
+      </header>
+
+      <form id="settingsForm" class="layout">
+        <section class="panel">
+          <div class="panelHeader">
+            <h2>Login</h2>
+            <span>Saved to .env</span>
+          </div>
+          <label>
+            Username
+            <input name="username" autocomplete="username" required />
+          </label>
+          <label>
+            Password
+            <input name="password" type="password" autocomplete="current-password" />
+          </label>
+          <label>
+            Student ID
+            <input name="studentId" inputmode="numeric" pattern="[0-9]{9}" required />
+          </label>
+          <label class="toggle">
+            <input name="headless" type="checkbox" />
+            <span>Run browser headless</span>
+          </label>
+        </section>
+
+        <section class="panel wide">
+          <div class="panelHeader">
+            <h2>Video</h2>
+            <span>Opal collection item</span>
+          </div>
+          <label>
+            Videos page link
+            <input name="videoPage" type="url" required />
+          </label>
+          <div class="two">
+            <label>
+              Video title
+              <input name="playlistTitle" dir="auto" required />
+            </label>
+            <label>
+              Output file
+              <input name="outputFile" required />
+            </label>
+          </div>
+          <div class="two compact">
+            <label>
+              Output folder
+              <input name="outputDir" required />
+            </label>
+            <label>
+              Test segments
+              <input name="testSegments" inputmode="numeric" placeholder="empty for full video" />
+            </label>
+          </div>
+          <div class="actions">
+            <button type="button" class="secondary" id="saveButton">Save</button>
+            <button type="button" id="downloadButton">Download MP4</button>
+          </div>
+        </section>
+
+        <section class="panel transcriptPanel">
+          <div class="panelHeader">
+            <h2>Transcript</h2>
+            <span>Whisper clip timestamps</span>
+          </div>
+          <div class="three">
+            <label>
+              Language
+              <select name="whisperLanguage">
+                <option value="he">Hebrew</option>
+                <option value="en">English</option>
+                <option value="auto">Auto</option>
+              </select>
+            </label>
+            <label>
+              Model
+              <select name="whisperModel">
+                <option value="tiny">Tiny</option>
+                <option value="base">Base</option>
+                <option value="small">Small</option>
+                <option value="medium">Medium</option>
+                <option value="large-v3">Large v3</option>
+                <option value="turbo">Turbo</option>
+              </select>
+            </label>
+            <label>
+              Start time
+              <input name="clipStart" placeholder="1:40:00 or 6000" />
+            </label>
+          </div>
+          <div class="two compact">
+            <label>
+              End time
+              <input name="clipEnd" placeholder="empty = end" />
+            </label>
+            <label class="commandLabel">
+              Whisper command
+              <input id="commandPreview" readonly />
+            </label>
+          </div>
+          <div class="actions">
+            <button type="button" class="secondary" id="downloadTranscribeButton">
+              Download + Transcript
+            </button>
+            <button type="button" id="transcribeButton">Transcript Existing MP4</button>
+          </div>
+        </section>
+      </form>
+
+      <section class="consolePanel">
+        <div class="consoleHeader">
+          <div>
+            <h2>Progress</h2>
+            <p id="progressText">Waiting for a job.</p>
+          </div>
+          <div class="consoleActions">
+            <button id="toggleLog" type="button" class="ghost">Show command output</button>
+            <button id="cancelJob" type="button" class="ghost danger" disabled>Cancel job</button>
+            <button id="clearLog" type="button" class="ghost">Clear</button>
+          </div>
+        </div>
+        <div class="progressTrack" aria-label="Job progress">
+          <div id="progressFill"></div>
+        </div>
+        <pre id="logOutput" hidden></pre>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

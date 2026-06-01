@@ -1,0 +1,329 @@
+:root {
+  color-scheme: light;
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --surface-2: #eef3f8;
+  --text: #15202e;
+  --muted: #667085;
+  --border: #d9e1ea;
+  --accent: #0b6f6a;
+  --accent-strong: #074f4b;
+  --danger: #b42318;
+  --shadow: 0 18px 45px rgba(21, 32, 46, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 36px;
+}
+
+.topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 32px;
+  line-height: 1.1;
+  font-weight: 760;
+  letter-spacing: 0;
+}
+
+h2 {
+  font-size: 17px;
+  line-height: 1.2;
+  font-weight: 720;
+  letter-spacing: 0;
+}
+
+p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.status {
+  min-width: 112px;
+  padding: 9px 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--muted);
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.status.running {
+  color: var(--accent-strong);
+  border-color: rgba(11, 111, 106, 0.28);
+  background: #e8f5f3;
+}
+
+.status.failed {
+  color: var(--danger);
+  border-color: rgba(180, 35, 24, 0.24);
+  background: #fff0ed;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 16px;
+}
+
+.panel,
+.consolePanel {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.panel {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+}
+
+.wide {
+  grid-column: span 1;
+}
+
+.transcriptPanel {
+  grid-column: 1 / -1;
+}
+
+.commandLabel {
+  grid-column: span 1;
+}
+
+#commandPreview {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 12px;
+}
+
+.panelHeader,
+.consoleHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.panelHeader span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+label {
+  display: grid;
+  gap: 7px;
+  color: #344054;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: #fbfcfe;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 520;
+  padding: 9px 11px;
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: rgba(11, 111, 106, 0.55);
+  box-shadow: 0 0 0 3px rgba(11, 111, 106, 0.12);
+}
+
+.two,
+.three {
+  display: grid;
+  gap: 12px;
+}
+
+.two {
+  grid-template-columns: 1fr 0.72fr;
+}
+
+.three {
+  grid-template-columns: 0.72fr 0.72fr 1fr;
+}
+
+.compact {
+  align-items: end;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.toggle input {
+  width: 17px;
+  min-height: 17px;
+  height: 17px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+button {
+  min-height: 40px;
+  border: 1px solid var(--accent);
+  border-radius: 7px;
+  background: var(--accent);
+  color: white;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 760;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--accent-strong);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+button.secondary {
+  background: white;
+  color: var(--accent-strong);
+}
+
+button.secondary:hover {
+  background: #eef8f7;
+}
+
+button.ghost {
+  min-height: 32px;
+  border-color: var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+button.danger {
+  border-color: rgba(180, 35, 24, 0.24);
+  background: #fff0ed;
+  color: var(--danger);
+}
+
+.consoleActions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.consolePanel {
+  margin-top: 16px;
+  overflow: hidden;
+}
+
+.consoleHeader {
+  min-height: 52px;
+  border-bottom: 1px solid var(--border);
+  padding: 12px 16px;
+}
+
+.consoleHeader p {
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+.progressTrack {
+  height: 8px;
+  background: #dbe4ee;
+}
+
+#progressFill {
+  width: 0%;
+  height: 100%;
+  background: var(--accent);
+  transition: width 180ms ease;
+}
+
+#logOutput {
+  height: 300px;
+  margin: 0;
+  overflow: auto;
+  background: #101828;
+  color: #d9f7ef;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  padding: 14px 16px;
+  white-space: pre-wrap;
+}
+
+#logOutput[hidden] {
+  display: none;
+}
+
+@media (max-width: 880px) {
+  .topbar,
+  .layout,
+  .two,
+  .three {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    display: grid;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .consoleActions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  button {
+    width: 100%;
+  }
+}
